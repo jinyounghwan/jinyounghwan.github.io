@@ -414,35 +414,58 @@ function App() {
             body="운영 중 발생한 문제를 로그, 데이터, 서버 환경까지 범위를 넓혀 확인해왔습니다."
           />
 
-          <div className="trouble-list">
-            <Trouble
-              icon={<FaSyncAlt />}
-              type="DATA SYNC"
-              title="대량 공공데이터 수집 실패 복구"
-              problem="특정 페이지 실패 시 전체 동기화를 처음부터 다시 수행해야 했습니다."
-              solution="페이지 단위 처리, 진행 상태 저장, 실패 페이지 기록 및 Retry 구조를 적용해 실패 구간 중심으로 재처리할 수 있도록 변경했습니다."
-            />
-            <Trouble
-              icon={<FaSearch />}
-              type="QUERY"
-              title="주변 주차장 조회 구조 개선"
-              problem="시설별 운영정보와 실시간 정보를 개별 조회하면서 조회 대상 증가에 따라 Query가 늘어날 수 있었습니다."
-              solution="시설 ID 목록을 기준으로 관련 데이터를 일괄 조회하도록 바꿔 불필요한 반복 조회를 줄였습니다."
-            />
-            <Trouble
-              icon={<FaNetworkWired />}
-              type="NETWORK"
-              title="외부 HTTPS API 서버 통신 문제"
-              problem="로컬에서는 정상 호출되지만 운영 서버에서는 외부 HTTPS API 요청이 실패했습니다."
-              solution="애플리케이션 코드뿐 아니라 Proxy, 방화벽, 서버 네트워크 경로까지 범위를 넓혀 원인 구간을 추적했습니다."
-            />
-            <Trouble
-              icon={<FaServer />}
-              type="OPERATION"
-              title="운영 서버 장애 원인 분석"
-              problem="제조 시스템 운영 중 간헐적인 서버 다운과 응답 이상 현상이 발생했습니다."
-              solution="서버 로그, 메모리 사용량, 애플리케이션 상태와 운영 설정을 함께 확인해 단순 재기동보다 원인 추적 중심으로 대응했습니다."
-            />
+          <div className="case-list">
+            <article className="case-row">
+              <div className="case-index">01</div>
+              <div className="case-type"><FaSyncAlt /><span>DATA SYNC</span></div>
+              <div className="case-main">
+                <h3>대량 공공데이터 수집 실패 복구</h3>
+                <p>특정 페이지 실패 시 전체 동기화를 처음부터 다시 수행해야 했던 구조를 페이지 단위 처리와 진행 상태 저장 방식으로 변경했습니다.</p>
+              </div>
+              <div className="case-result">
+                <strong>개선</strong>
+                <span>실패 구간만 재처리할 수 있도록 Retry 구조 적용</span>
+              </div>
+            </article>
+
+            <article className="case-row">
+              <div className="case-index">02</div>
+              <div className="case-type"><FaSearch /><span>QUERY</span></div>
+              <div className="case-main">
+                <h3>주변 주차장 조회 구조 개선</h3>
+                <p>시설별 운영정보와 실시간 정보를 개별 조회하던 구조를 시설 ID 목록 기준의 일괄 조회 방식으로 변경했습니다.</p>
+              </div>
+              <div className="case-result">
+                <strong>개선</strong>
+                <span>불필요한 반복 조회와 Query 증가 가능성 축소</span>
+              </div>
+            </article>
+
+            <article className="case-row">
+              <div className="case-index">03</div>
+              <div className="case-type"><FaNetworkWired /><span>NETWORK</span></div>
+              <div className="case-main">
+                <h3>외부 HTTPS API 서버 통신 문제</h3>
+                <p>로컬에서는 정상 동작하지만 운영 서버에서만 실패하는 문제를 애플리케이션 코드 밖의 네트워크 경로까지 범위를 넓혀 추적했습니다.</p>
+              </div>
+              <div className="case-result">
+                <strong>분석 범위</strong>
+                <span>Proxy · 방화벽 · 서버 네트워크 경로 확인</span>
+              </div>
+            </article>
+
+            <article className="case-row">
+              <div className="case-index">04</div>
+              <div className="case-type"><FaServer /><span>OPERATION</span></div>
+              <div className="case-main">
+                <h3>운영 서버 장애 원인 분석</h3>
+                <p>간헐적인 서버 다운과 응답 이상 현상에 대해 로그, 메모리 사용량, 애플리케이션 상태와 운영 설정을 함께 확인했습니다.</p>
+              </div>
+              <div className="case-result">
+                <strong>대응 방식</strong>
+                <span>단순 재기동보다 원인 추적 중심으로 대응</span>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -453,30 +476,51 @@ function App() {
             body="실무 사용 경험과 개인 프로젝트 경험이 섞여 보이지 않도록 구분했습니다."
           />
 
-          <div className="skill-columns">
+          <div className="skill-board">
             <article>
-              <FaCode />
-              <h3>Backend</h3>
-              <p>Java 8 · Spring · Spring Boot · Spring MVC · MyBatis</p>
-              <small>Java 17 · JPA는 개인 프로젝트에서 사용</small>
+              <div className="skill-heading"><FaCode /><h3>Backend</h3></div>
+              <div className="skill-tags">
+                <span>Java 8 / 17</span>
+                <span>Spring</span>
+                <span>Spring Boot</span>
+                <span>Spring MVC</span>
+                <span>MyBatis</span>
+                <span>JPA</span>
+              </div>
             </article>
+
             <article>
-              <FaDatabase />
-              <h3>Database</h3>
-              <p>Oracle · MySQL · MariaDB · MSSQL · SQL</p>
-              <small>업무 데이터 조회·저장, 정합성 확인, 운영 분석</small>
+              <div className="skill-heading"><FaDatabase /><h3>Database</h3></div>
+              <div className="skill-tags">
+                <span>Oracle</span>
+                <span>MySQL</span>
+                <span>MariaDB</span>
+                <span>MSSQL</span>
+                <span>SQL</span>
+              </div>
             </article>
+
             <article>
-              <FaServer />
-              <h3>Infra / Server</h3>
-              <p>Linux · JEUS · Tomcat · Nginx · AWS Lightsail</p>
-              <small>AWS/Nginx는 ParkEasy 배포 과정에서 직접 구성</small>
+              <div className="skill-heading"><FaServer /><h3>Infra / Server</h3></div>
+              <div className="skill-tags">
+                <span>Linux</span>
+                <span>JEUS</span>
+                <span>Tomcat</span>
+                <span>Nginx</span>
+                <span>AWS Lightsail</span>
+              </div>
             </article>
+
             <article>
-              <FaTools />
-              <h3>Tools</h3>
-              <p>Git · Maven · Gradle · DBeaver · Postman · Jira</p>
-              <small>형상관리, 빌드, API 테스트 및 협업</small>
+              <div className="skill-heading"><FaTools /><h3>Tools</h3></div>
+              <div className="skill-tags">
+                <span>Git</span>
+                <span>Maven</span>
+                <span>Gradle</span>
+                <span>DBeaver</span>
+                <span>Postman</span>
+                <span>Jira</span>
+              </div>
             </article>
           </div>
         </section>
