@@ -147,9 +147,9 @@ function App() {
               </div>
               <span className="arch-arrow">→</span>
               <div className="arch-node">
-                <FaNetworkWired />
-                <strong>Nginx</strong>
-                <span>Reverse Proxy</span>
+                <FaServer />
+                <strong>JEUS / Tomcat</strong>
+                <span>Web / WAS</span>
               </div>
               <span className="arch-arrow">→</span>
               <div className="arch-group">
@@ -242,7 +242,7 @@ function App() {
 
                 <ul className="experience-points">
                   <li>REST API 및 외부 시스템 연동 개발</li>
-                  <li>Batch / Scheduler 기반 반복 업무 자동화</li>
+                  <li>주문 / 배송 관련 Batch 및 Scheduler 개발</li>
                   <li>Oracle · MySQL · MariaDB 기반 데이터 처리 및 SQL 작성</li>
                   <li>JEUS / Tomcat 운영, 로그 분석 및 장애 원인 대응</li>
                 </ul>
