@@ -92,22 +92,30 @@ function App() {
         <section id="home" className="section hero">
           <div className="hero-copy">
             <p className="section-kicker">BACKEND ENGINEER</p>
-            <h1>
-              진영환 <span>| Backend Developer</span>
-            </h1>
+            <div className="hero-title">
+              <h1>진영환</h1>
+              <p className="hero-role">Backend Developer</p>
+            </div>
             <p className="hero-lead">
-              Java / Spring 기반으로 약 5년간 이커머스, 제조, 전자계약 등 다양한 도메인의 시스템을 개발하고 운영해왔습니다.
+              Java / Spring 기반으로 이커머스, 제조, 전자계약 등 다양한 도메인의 시스템을 개발하고 운영해왔습니다.
             </p>
             <p className="hero-sub">
               API 개발, 외부 시스템 연동, Batch/Scheduler, 데이터 처리와 운영 장애 대응 경험을 바탕으로 기능 구현 이후의 운영까지 고려하는 백엔드 개발을 해왔습니다.
             </p>
 
             <div className="hero-actions">
-              <a className="button primary" href="#projects">
-                프로젝트 보기
+              <a className="button primary" href="#projects">프로젝트 보기</a>
+              <a className="button" href="https://github.com/jinyounghwan" target="_blank" rel="noreferrer">
+                <FaGithub /> GitHub
+              </a>
+              <a className="button" href="#contact">
+                <FaEnvelope /> Contact
+              </a>
+              <a className="button" href="/resume.pdf" target="_blank" rel="noreferrer">
+                <FaDownload /> 이력서 보기
               </a>
               <a className="button" href="/career-description.pdf" target="_blank" rel="noreferrer">
-                경력기술서
+                <FaDownload /> 경력기술서 보기
               </a>
             </div>
 
