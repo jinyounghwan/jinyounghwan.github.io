@@ -352,42 +352,59 @@ function App() {
               tags={['Java', 'Spring', 'Spring Boot', 'MSSQL', 'JavaScript']}
             />
 
-            <article className="project-card personal-project">
-              <div className="project-icon">
-                <FaParking />
-              </div>
-              <div className="project-main">
-                <div className="project-meta">
-                  <span>Personal Project</span>
-                  <b>ParkEasy</b>
-                </div>
-                <h3>공공데이터 기반 주변 주차장 검색 서비스</h3>
-                <p className="project-description">
-                  공공 주차장 데이터를 수집·정제해 내부 DB에 저장하고 사용자의 위치를 기준으로 주변 주차장을 조회하는 서비스입니다.
-                  Spring Boot API와 Batch/Scheduler를 구성하고 AWS Lightsail에 배포했으며, Nginx Reverse Proxy,
-                  HTTPS, systemd 기반 백엔드 운영까지 직접 구성했습니다.
-                </p>
-                <div className="project-contribution">
-                  <strong>주요 기여</strong>
-                  <ul>
-                    <li>공공데이터 페이지 단위 수집·동기화 및 실패 구간 재처리 구조 구현</li>
-                    <li>위치 기반 주변 주차장 조회 API와 관련 데이터 일괄 조회 구조 구현</li>
-                    <li>AWS Lightsail · Nginx · HTTPS · systemd 직접 구성</li>
-                    <li>프론트 정적 서비스와 백엔드 API를 분리해 운영</li>
-                  </ul>
-                </div>
-                <div className="project-links">
-                  <a href="https://parkeasy.kr" target="_blank" rel="noreferrer">
-                    Live Demo <FaExternalLinkAlt />
-                  </a>
-                  <a href="https://github.com/jinyounghwan/parkeasy" target="_blank" rel="noreferrer">
-                    GitHub <FaGithub />
-                  </a>
-                </div>
-                <ChipRow items={['Java 17', 'Spring Boot', 'JPA', 'MySQL', 'AWS Lightsail', 'Nginx']} />
-              </div>
-            </article>
+
           </div>
+        </section>
+
+        <section className="section personal-section">
+          <div className="personal-heading">
+            <div>
+              <p className="section-kicker">PERSONAL PROJECT</p>
+              <h2>ParkEasy</h2>
+              <p>직접 기획하고 개발부터 배포·운영까지 진행한 개인 프로젝트입니다.</p>
+            </div>
+            <div className="personal-heading-links">
+              <a href="https://parkeasy.kr" target="_blank" rel="noreferrer">
+                Live Demo <FaExternalLinkAlt />
+              </a>
+              <a href="https://github.com/jinyounghwan/parkeasy" target="_blank" rel="noreferrer">
+                GitHub <FaGithub />
+              </a>
+            </div>
+          </div>
+
+          <article className="personal-showcase">
+            <div className="personal-copy">
+              <div className="project-meta">
+                <span>Parking Search Service</span>
+                <b>2026</b>
+              </div>
+              <h3>공공데이터 기반 주변 주차장 검색 서비스</h3>
+              <p>
+                공공 주차장 데이터를 수집·정제해 내부 DB에 저장하고, 사용자의 위치를 기준으로 주변 주차장을 조회하는 서비스입니다.
+                Spring Boot API와 Batch/Scheduler를 구성하고 AWS Lightsail에 배포했으며, Nginx Reverse Proxy,
+                HTTPS, systemd 기반 백엔드 운영까지 직접 구성했습니다.
+              </p>
+
+              <div className="personal-points">
+                <div><strong>01</strong><span>공공데이터 페이지 단위 수집·동기화 및 실패 구간 재처리</span></div>
+                <div><strong>02</strong><span>위치 기반 주변 주차장 조회 API와 관련 데이터 일괄 조회</span></div>
+                <div><strong>03</strong><span>AWS Lightsail · Nginx · HTTPS · systemd 직접 구성</span></div>
+                <div><strong>04</strong><span>프론트 정적 서비스와 백엔드 API 분리 운영</span></div>
+              </div>
+
+              <ChipRow items={['Java 17', 'Spring Boot', 'JPA', 'MySQL', 'AWS Lightsail', 'Nginx']} />
+            </div>
+
+            <div className="personal-visual">
+              <div className="desktop-shot">
+                <img src="/images/parkeasy-main.png" alt="ParkEasy 데스크톱 서비스 화면" />
+              </div>
+              <div className="mobile-shot">
+                <img src="/images/parkeasy-mobile.png" alt="ParkEasy 모바일 서비스 화면" />
+              </div>
+            </div>
+          </article>
         </section>
 
         <section id="troubleshooting" className="section content-section">
