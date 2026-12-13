@@ -10,7 +10,6 @@ import {
   FaFileSignature,
   FaUserCog,
   FaFileInvoiceDollar,
-  FaParking,
   FaServer,
   FaDatabase,
   FaCode,
@@ -657,34 +656,5 @@ function ProjectCard({
   )
 }
 
-function Trouble({
-  icon,
-  type,
-  title,
-  problem,
-  solution,
-}: {
-  icon: ReactNode
-  type: string
-  title: string
-  problem: string
-  solution: string
-}) {
-  return (
-    <article className="trouble-card">
-      <div className="trouble-icon">{icon}</div>
-      <div>
-        <span>{type}</span>
-        <h3>{title}</h3>
-        <p>
-          <b>문제</b> {problem}
-        </p>
-        <p>
-          <b>개선</b> {solution}
-        </p>
-      </div>
-    </article>
-  )
-}
 
 export default App
