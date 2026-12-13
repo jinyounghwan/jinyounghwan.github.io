@@ -849,3 +849,100 @@ a {
     scroll-behavior: auto;
   }
 }
+
+
+/* Refined experience timeline */
+.experience-list.compact {
+  gap: 0;
+  border-top: 1px solid #dbe5e1;
+  border-bottom: 1px solid #dbe5e1;
+}
+
+.experience-row {
+  display: grid;
+  grid-template-columns: 165px 1.05fr 1.35fr 1.2fr;
+  gap: 24px;
+  align-items: center;
+  padding: 28px 6px;
+}
+
+.experience-row + .experience-row {
+  border-top: 1px solid #e3ebe7;
+}
+
+.experience-period {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.experience-period strong {
+  font-size: 12px;
+  letter-spacing: -0.01em;
+}
+
+.experience-period span {
+  font-size: 11px;
+  color: #86938f;
+}
+
+.experience-company h3 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+
+.experience-company p,
+.experience-role p {
+  margin: 5px 0 0;
+  color: #75827e;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.experience-role > span {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #0c7a62;
+}
+
+.experience-stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.experience-stack span {
+  padding: 5px 8px;
+  border: 1px solid #d5e0dc;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 9px;
+  color: #52615c;
+}
+
+@media (max-width: 980px) {
+  .experience-row {
+    grid-template-columns: 150px 1fr 1.2fr;
+  }
+
+  .experience-stack {
+    grid-column: 2 / 4;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 680px) {
+  .experience-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px 0;
+  }
+
+  .experience-stack {
+    grid-column: auto;
+    justify-content: flex-start;
+  }
+}
