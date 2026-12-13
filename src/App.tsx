@@ -214,49 +214,56 @@ function App() {
           <SectionIntro
             kicker="EXPERIENCE"
             title="경력"
-            body="프로젝트를 개발하는 것뿐 아니라 실제 운영 환경에서 유지하고 개선하는 업무까지 경험했습니다."
+            body="개발부터 운영, 장애 대응까지 실제 서비스 흐름을 경험했습니다."
           />
 
-          <div className="experience-list">
-            <article className="experience-card">
-              <div className="experience-date">
+          <div className="experience-list compact">
+            <article className="experience-row">
+              <div className="experience-period">
                 <strong>2023.01 — 2026.09</strong>
                 <span>3년 9개월</span>
               </div>
-              <div className="experience-body">
-                <div className="experience-heading">
-                  <div>
-                    <h3>드제이</h3>
-                    <p>시스템개발본부 · 책임연구원</p>
-                  </div>
-                  <span>Backend Developer</span>
-                </div>
-                <p className="experience-summary">
-                  제조 시스템, 이커머스, 전자계약, 사내 업무 시스템에서 Java/Spring 기반 백엔드 개발을 수행했습니다.
-                  REST API, 외부 시스템 연동, 배치·스케줄러, 데이터 처리, JEUS/Tomcat 운영과 장애 대응을 담당했습니다.
-                </p>
-                <ChipRow items={['Java', 'Spring Boot', 'Oracle', 'MariaDB', 'Batch', 'External API', 'JEUS']} />
+
+              <div className="experience-company">
+                <h3>드제이</h3>
+                <p>시스템개발본부 · 책임연구원</p>
+              </div>
+
+              <div className="experience-role">
+                <span>Backend Developer</span>
+                <p>제조 · 이커머스 · 전자계약 시스템 개발 및 운영</p>
+              </div>
+
+              <div className="experience-stack">
+                <span>Java</span>
+                <span>Spring Boot</span>
+                <span>Oracle</span>
+                <span>Batch</span>
+                <span>JEUS</span>
               </div>
             </article>
 
-            <article className="experience-card">
-              <div className="experience-date">
+            <article className="experience-row">
+              <div className="experience-period">
                 <strong>2021.10 — 2022.11</strong>
                 <span>1년 2개월</span>
               </div>
-              <div className="experience-body">
-                <div className="experience-heading">
-                  <div>
-                    <h3>기웅정보통신</h3>
-                    <p>솔루션개발팀 · 사원</p>
-                  </div>
-                  <span>Web Developer</span>
-                </div>
-                <p className="experience-summary">
-                  전자세금계산서 발행 서비스와 ERP 시스템을 개발하며 인증서 관련 로직과 API, 대용량 발행 처리,
-                  시스템 간 인터페이스 연동, SQL 및 호출 구조 개선 업무를 수행했습니다.
-                </p>
-                <ChipRow items={['Java', 'Spring', 'Spring Boot', 'MSSQL', 'ERP', 'Interface']} />
+
+              <div className="experience-company">
+                <h3>기웅정보통신</h3>
+                <p>솔루션개발팀 · 사원</p>
+              </div>
+
+              <div className="experience-role">
+                <span>Web Developer</span>
+                <p>전자세금계산서 · ERP 서비스 개발 및 시스템 연동</p>
+              </div>
+
+              <div className="experience-stack">
+                <span>Java</span>
+                <span>Spring</span>
+                <span>MSSQL</span>
+                <span>ERP</span>
               </div>
             </article>
           </div>
@@ -266,7 +273,7 @@ function App() {
           <SectionIntro
             kicker="PROJECTS"
             title="주요 프로젝트"
-            body="이미지보다 실제 담당 업무와 기술적 기여가 바로 보이도록 구성했습니다."
+            body="직접 맡았던 역할과 구현 내용을 중심으로 정리했습니다."
           />
 
           <div className="project-list">
