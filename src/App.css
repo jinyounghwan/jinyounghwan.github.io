@@ -1284,3 +1284,97 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Expanded career details */
+.experience-list.detailed {
+  gap: 18px;
+}
+
+.experience-detail {
+  padding: 0 0 28px;
+  border-bottom: 1px solid #dbe5e1;
+}
+
+.experience-detail:first-child {
+  border-top: 1px solid #dbe5e1;
+  padding-top: 28px;
+}
+
+.experience-topline {
+  display: grid;
+  grid-template-columns: 165px 1fr auto;
+  gap: 26px;
+  align-items: start;
+}
+
+.experience-detail-body {
+  margin-left: 191px;
+  margin-top: 18px;
+}
+
+.experience-intro {
+  margin: 0;
+  color: #42514b;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.experience-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 26px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-points li {
+  position: relative;
+  padding-left: 13px;
+  color: #5a6863;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.experience-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #0c7a62;
+}
+
+.experience-detail .experience-stack {
+  justify-content: flex-start;
+  margin-top: 18px;
+}
+
+@media (max-width: 980px) {
+  .experience-topline {
+    grid-template-columns: 145px 1fr auto;
+  }
+
+  .experience-detail-body {
+    margin-left: 171px;
+  }
+}
+
+@media (max-width: 680px) {
+  .experience-topline {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .experience-detail-body {
+    margin-left: 0;
+    margin-top: 16px;
+  }
+
+  .experience-points {
+    grid-template-columns: 1fr;
+  }
+}
