@@ -122,7 +122,7 @@ function App() {
             <dl className="hero-stats">
               <div>
                 <dt>Experience</dt>
-                <dd>약 5년</dd>
+                <dd>4년 11개월</dd>
                 <span>백엔드 개발 경력</span>
               </div>
               <div>
@@ -217,53 +217,87 @@ function App() {
             body="개발부터 운영, 장애 대응까지 실제 서비스 흐름을 경험했습니다."
           />
 
-          <div className="experience-list compact">
-            <article className="experience-row">
-              <div className="experience-period">
-                <strong>2023.01 — 2026.09</strong>
-                <span>3년 9개월</span>
+          <div className="experience-list detailed">
+            <article className="experience-detail">
+              <div className="experience-topline">
+                <div className="experience-period">
+                  <strong>2023.01 — 2026.09</strong>
+                  <span>3년 9개월</span>
+                </div>
+
+                <div className="experience-company">
+                  <h3>드제이</h3>
+                  <p>시스템개발본부 · 책임연구원</p>
+                </div>
+
+                <div className="experience-role">
+                  <span>Backend Developer</span>
+                </div>
               </div>
 
-              <div className="experience-company">
-                <h3>드제이</h3>
-                <p>시스템개발본부 · 책임연구원</p>
-              </div>
+              <div className="experience-detail-body">
+                <p className="experience-intro">
+                  제조, 이커머스, 전자계약, 사내 업무 시스템에서 Java/Spring 기반 백엔드 개발과 운영을 담당했습니다.
+                  기능 개발뿐 아니라 외부 시스템 연동, 배치 처리, 서버 운영과 장애 대응까지 경험했습니다.
+                </p>
 
-              <div className="experience-role">
-                <span>Backend Developer</span>
-                <p>제조 · 이커머스 · 전자계약 시스템 개발 및 운영</p>
-              </div>
+                <ul className="experience-points">
+                  <li>REST API 및 외부 시스템 연동 개발</li>
+                  <li>Batch / Scheduler 기반 반복 업무 자동화</li>
+                  <li>Oracle · MySQL · MariaDB 기반 데이터 처리 및 SQL 작성</li>
+                  <li>JEUS / Tomcat 운영, 로그 분석 및 장애 원인 대응</li>
+                </ul>
 
-              <div className="experience-stack">
-                <span>Java</span>
-                <span>Spring Boot</span>
-                <span>Oracle</span>
-                <span>Batch</span>
-                <span>JEUS</span>
+                <div className="experience-stack">
+                  <span>Java</span>
+                  <span>Spring Boot</span>
+                  <span>Oracle</span>
+                  <span>MariaDB</span>
+                  <span>Batch</span>
+                  <span>REST API</span>
+                  <span>JEUS</span>
+                </div>
               </div>
             </article>
 
-            <article className="experience-row">
-              <div className="experience-period">
-                <strong>2021.10 — 2022.11</strong>
-                <span>1년 2개월</span>
+            <article className="experience-detail">
+              <div className="experience-topline">
+                <div className="experience-period">
+                  <strong>2021.10 — 2022.11</strong>
+                  <span>1년 2개월</span>
+                </div>
+
+                <div className="experience-company">
+                  <h3>기웅정보통신</h3>
+                  <p>솔루션개발팀 · 사원</p>
+                </div>
+
+                <div className="experience-role">
+                  <span>Web Developer</span>
+                </div>
               </div>
 
-              <div className="experience-company">
-                <h3>기웅정보통신</h3>
-                <p>솔루션개발팀 · 사원</p>
-              </div>
+              <div className="experience-detail-body">
+                <p className="experience-intro">
+                  전자세금계산서 발행 서비스와 ERP 시스템을 개발했습니다.
+                  인증서 기반 처리, 대용량 발행 프로세스, 시스템 간 인터페이스 연동과 운영 개선 업무를 수행했습니다.
+                </p>
 
-              <div className="experience-role">
-                <span>Web Developer</span>
-                <p>전자세금계산서 · ERP 서비스 개발 및 시스템 연동</p>
-              </div>
+                <ul className="experience-points">
+                  <li>전자세금계산서 발행 서비스 백엔드 기능 개발</li>
+                  <li>인증서 관련 로직 및 API 개발</li>
+                  <li>대용량 발행 처리 및 ERP 시스템 연동</li>
+                  <li>SQL 및 호출 구조 개선, 운영 로그 분석</li>
+                </ul>
 
-              <div className="experience-stack">
-                <span>Java</span>
-                <span>Spring</span>
-                <span>MSSQL</span>
-                <span>ERP</span>
+                <div className="experience-stack">
+                  <span>Java</span>
+                  <span>Spring</span>
+                  <span>Spring Boot</span>
+                  <span>MSSQL</span>
+                  <span>ERP</span>
+                  <span>Interface</span>
+                </div>
               </div>
             </article>
           </div>
