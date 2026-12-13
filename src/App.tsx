@@ -1,1153 +1,579 @@
 import './App.css'
 import { useEffect, useState } from 'react'
-
+import type { ReactNode } from 'react'
 import {
-  FaCubes,
-  FaServer,
-  FaChartLine,
-  FaJava,
-  FaDatabase,
-  FaNetworkWired,
-  FaTools,
-  FaDesktop,
-  FaGraduationCap,
-  FaCertificate,
-  FaGlobeAsia,
+  FaBars,
+  FaTimes,
+  FaDownload,
+  FaIndustry,
   FaShoppingCart,
   FaFileSignature,
-  FaIndustry,
   FaUserCog,
   FaFileInvoiceDollar,
+  FaParking,
+  FaServer,
+  FaDatabase,
+  FaCode,
+  FaClock,
+  FaNetworkWired,
+  FaTools,
+  FaSyncAlt,
+  FaSearch,
+  FaEnvelope,
+  FaGithub,
+  FaExternalLinkAlt,
 } from 'react-icons/fa'
 
+const navItems = [
+  ['home', 'Home'],
+  ['experience', 'Experience'],
+  ['projects', 'Projects'],
+  ['troubleshooting', 'Troubleshooting'],
+  ['skills', 'Skills'],
+  ['contact', 'Contact'],
+]
 
 function App() {
   const [activeSection, setActiveSection] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
+
   useEffect(() => {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('show')
-        }
-      })
-    },
-    {
-      threshold: 0.15,
-    }
-  )
+    const sections = document.querySelectorAll('section[id]')
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id)
+        })
+      },
+      { threshold: 0.28 }
+    )
 
-  const targets = document.querySelectorAll('.reveal')
+    sections.forEach((section) => observer.observe(section))
+    return () => sections.forEach((section) => observer.unobserve(section))
+  }, [])
 
-  targets.forEach((target) => observer.observe(target))
-
-  return () => {
-    targets.forEach((target) => observer.unobserve(target))
-  }
-}, [])
-useEffect(() => {
-  const sections = document.querySelectorAll('section[id]')
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id)
-        }
-      })
-    },
-    {
-      threshold: 0.35,
-    }
-  )
-
-  sections.forEach((section) => observer.observe(section))
-
-  return () => {
-    sections.forEach((section) => observer.unobserve(section))
-  }
-}, [])
   return (
     <div className="app">
-    <header className="header">
-  <div className="logo-wrap">
-    <span className="logo-mark">JYH</span>
-    <span className="logo-role">Backend Developer</span>
-  </div>
+      <header className="header">
+        <a className="brand" href="#home" onClick={() => setMenuOpen(false)}>
+          <strong>JYH</strong>
+          <span>Backend Developer</span>
+        </a>
 
-  <nav id="site-nav" aria-label="주 메뉴" className={`nav ${menuOpen ? 'open' : ''}`}>
-    <a
-      href="#home"
-      className={activeSection === 'home' ? 'active' : ''}
-      onClick={() => setMenuOpen(false)}
-    >
-      Home
-    </a>
+        <nav className={`nav ${menuOpen ? 'open' : ''}`} aria-label="주 메뉴">
+          {navItems.map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className={activeSection === id ? 'active' : ''}
+              onClick={() => setMenuOpen(false)}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
 
-    <a
-      href="#about"
-      className={activeSection === 'about' ? 'active' : ''}
-      onClick={() => setMenuOpen(false)}
-    >
-      About
-    </a>
+        <a className="resume-button" href="/resume.pdf" target="_blank" rel="noreferrer">
+          <FaDownload />
+          이력서 다운로드
+        </a>
 
-    <a
-      href="#skills"
-      className={activeSection === 'skills' ? 'active' : ''}
-      onClick={() => setMenuOpen(false)}
-    >
-      Skills
-    </a>
-
-    <a
-      href="#experience"
-      className={activeSection === 'experience' ? 'active' : ''}
-      onClick={() => setMenuOpen(false)}
-    >
-      Experience
-    </a>
-
-    <a
-      href="#projects"
-      className={activeSection === 'projects' ? 'active' : ''}
-      onClick={() => setMenuOpen(false)}
-    >
-      Projects
-    </a>
-
-    <a
-      href="#troubleshooting"
-      className={activeSection === 'troubleshooting' ? 'active' : ''}
-      onClick={() => setMenuOpen(false)}
-    >
-      Troubleshooting
-    </a>
-
-    <a
-      href="#contact"
-      className={activeSection === 'contact' ? 'active' : ''}
-      onClick={() => setMenuOpen(false)}
-    >
-      Contact
-    </a>
-  </nav>
-
-  <a
-  className="resume-btn"
-  href="/resume.pdf"
-  target="_blank"
-  rel="noreferrer"
-  >
-    이력서 다운로드
-  </a>
-
-  <button
-    className={`menu-toggle ${menuOpen ? 'active' : ''}`}
-    type="button"
-    aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'}
-    aria-controls="site-nav"
-    aria-expanded={menuOpen}
-    onClick={() => setMenuOpen((prev) => !prev)}
-  >
-    <span />
-    <span />
-    <span />
-  </button>
-</header>
+        <button
+          className="menu-button"
+          type="button"
+          aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'}
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          {menuOpen ? <FaTimes /> : <FaBars />}
+        </button>
+      </header>
 
       <main>
-        <section id="home" className="hero section">
-          <div className="hero-grid">
-            <div className="hero-copy">
-              <div className="availability-badge">
-                <span className="status-dot" />
-                BACKEND DEVELOPER
-              </div>
+        <section id="home" className="section hero">
+          <div className="hero-copy">
+            <p className="section-kicker">BACKEND ENGINEER</p>
+            <h1>
+              진영환 <span>| Backend Developer</span>
+            </h1>
+            <p className="hero-lead">
+              Java / Spring 기반으로 약 5년간 이커머스, 제조, 전자계약 등 다양한 도메인의 시스템을 개발하고 운영해왔습니다.
+            </p>
+            <p className="hero-sub">
+              API 개발, 외부 시스템 연동, Batch/Scheduler, 데이터 처리와 운영 장애 대응 경험을 바탕으로 기능 구현 이후의 운영까지 고려하는 백엔드 개발을 해왔습니다.
+            </p>
 
-              <h1>Build <em>Reliable</em><br />Backend Systems<span>.</span></h1>
-
-              <p className="hero-role">진영환 · Backend Developer</p>
-
-              <p className="hero-description">
-                Java와 Spring을 기반으로,
-                <br />
-                단순히 기능을 구현하는 데서 끝나지 않고
-                <br />
-                데이터 흐름과 운영까지 고려한 구조를 고민하는
-                <br />
-                백엔드 개발자입니다.
-              </p>
-
-              <div className="hero-actions">
-                <a href="#projects" className="btn primary">
-                  프로젝트 보기
-                </a>
-
-                <a
-                  href="https://github.com/jinyounghwan"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn secondary"
-                >
-                  GitHub
-                </a>
-
-                <a href="#contact" className="btn secondary">
-                  Contact
-                </a>
-              </div>
-
-             <div className="hero-downloads">
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                이력서.pdf
+            <div className="hero-actions">
+              <a className="button primary" href="#projects">
+                프로젝트 보기
               </a>
-
-              <a
-                href="/career-description.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                경력기술서.pdf
+              <a className="button" href="/career-description.pdf" target="_blank" rel="noreferrer">
+                경력기술서
               </a>
             </div>
-            </div>
 
-
-            <dl className="hero-facts">
-              <div><dt>Experience</dt><dd>4년 11개월</dd></div>
-              <div><dt>Main stack</dt><dd>Java · Spring</dd></div>
-              <div><dt>Focus</dt><dd>API · Batch · 운영</dd></div>
+            <dl className="hero-stats">
+              <div>
+                <dt>Experience</dt>
+                <dd>약 5년</dd>
+                <span>백엔드 개발 경력</span>
+              </div>
+              <div>
+                <dt>Main Stack</dt>
+                <dd>Java / Spring</dd>
+                <span>주요 기술 스택</span>
+              </div>
+              <div>
+                <dt>Core</dt>
+                <dd>API · Batch · 운영</dd>
+                <span>핵심 경험 영역</span>
+              </div>
             </dl>
           </div>
 
-          <div className="selected-work">
-            <div className="selected-work-heading">
-              <div>
-                <p className="eyebrow">FEATURED PROJECTS</p>
-                <h2>Selected Work</h2>
+          <div className="architecture">
+            <div className="arch-label">Architecture Experience</div>
+            <div className="arch-flow">
+              <div className="arch-node">
+                <FaCode />
+                <strong>Client</strong>
+                <span>Web / Mobile</span>
               </div>
-              <a href="#projects">전체 프로젝트 보기 →</a>
+              <span className="arch-arrow">→</span>
+              <div className="arch-node">
+                <FaNetworkWired />
+                <strong>Nginx</strong>
+                <span>Reverse Proxy</span>
+              </div>
+              <span className="arch-arrow">→</span>
+              <div className="arch-group">
+                <small>Application Layer</small>
+                <div className="arch-node wide">
+                  <FaServer />
+                  <strong>Spring Boot</strong>
+                  <span>REST API</span>
+                </div>
+                <div className="arch-node wide">
+                  <FaClock />
+                  <strong>Batch / Scheduler</strong>
+                  <span>자동 처리 · 동기화</span>
+                </div>
+              </div>
+              <span className="arch-arrow">→</span>
+              <div className="arch-group">
+                <small>Data Layer</small>
+                <div className="arch-node wide">
+                  <FaDatabase />
+                  <strong>RDBMS</strong>
+                  <span>Oracle / MySQL</span>
+                </div>
+                <div className="arch-node wide">
+                  <FaSyncAlt />
+                  <strong>External System</strong>
+                  <span>API / Data Sync</span>
+                </div>
+              </div>
             </div>
-            <div className="selected-work-grid">
-              <a href="#project-mems">
-                <span>01 / 제조 시스템</span>
-                <h3>mEMS / mMES</h3>
-                <p>삼성SDI 제조 시스템 백엔드 개발 및 운영</p>
-              </a>
-              <a href="#project-healerbi">
-                <span>02 / 주문 · 배송</span>
-                <h3>Healerbi DNA</h3>
-                <p>넷마블 힐러비 주문·배송 시스템</p>
-              </a>
-              <a href="#project-parkeasy">
-                <span>03 / 개인 프로젝트</span>
-                <h3>ParkEasy</h3>
-                <p>공공데이터 기반 주차장 정보 서비스</p>
-              </a>
-            </div>
+            <p className="arch-caption">
+              요청 → 연동 → 처리 → 저장까지 이어지는 데이터 흐름을 기준으로 시스템을 봅니다.
+            </p>
           </div>
         </section>
 
-        <section id="about" className="section content-section">
-  <div className="section-heading">
-    <p className="eyebrow">ABOUT</p>
-    <h2>
-      좋은 구조가
-      <br />
-      좋은 서비스를 만든다고 믿습니다.
-    </h2>
-  </div>
-
-  <div className="about-layout">
-    <div className="about-copy">
-      <p>
-        Java와 Spring을 중심으로 백엔드 시스템을 개발해왔습니다.
-      </p>
-
-      <p>
-        단순히 기능이 동작하는 것에 그치지 않고,
-        데이터가 어떤 흐름으로 이동하는지,
-        실패 상황에서 어떻게 복구할 수 있는지,
-        운영 환경에서 어떤 문제가 발생할 수 있는지를 함께 고민합니다.
-      </p>
-
-      <p>
-        외부 API 연동, 배치 처리, 데이터 동기화,
-        데이터베이스 연동과 운영 이슈 대응 경험을 바탕으로
-        유지보수하기 쉽고 안정적으로 운영할 수 있는 구조를 만들고자 합니다.
-      </p>
-    </div>
-
-    <div className="about-cards">
-      <article className="about-card reveal">
-        <div className="about-icon">
-          <FaCubes />
-        </div>
-        <span className="about-number">01</span>
-        <h3>Structure</h3>
-        <p>
-          기능 하나만 보는 것이 아니라
-          전체 데이터 흐름과 시스템 구조를 함께 봅니다.
-        </p>
-      </article>
-
-      <article className="about-card reveal">
-        <div className="about-icon">
-          <FaServer />
-        </div>
-        <span className="about-number">02</span>
-        <h3>Operation</h3>
-        <p>
-          실제 운영 환경에서 발생할 수 있는 장애와
-          예외 상황까지 고려합니다.
-        </p>
-      </article>
-
-      <article className="about-card reveal">
-        <div className="about-icon">
-          <FaChartLine />
-        </div>
-        <span className="about-number">03</span>
-        <h3>Improvement</h3>
-        <p>
-          반복되는 문제를 단순히 처리하지 않고,
-          원인을 찾아 구조적으로 개선하려고 합니다.
-        </p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="skills" className="section content-section">
-  <div className="section-heading split-heading">
-    <div>
-      <p className="eyebrow">SKILLS</p>
-      <h2>주요 기술 스택</h2>
-    </div>
-
-    <p className="section-description">
-      실제 업무와 프로젝트에서 사용한 기술을 중심으로 정리했습니다.
-    </p>
-  </div>
-
-  <div className="skills-grid">
-    <article className="skill-card reveal">
-      <div className="skill-icon">
-        <FaJava />
-      </div>
-      <span className="skill-label">Backend</span>
-      <h3>Java / Spring</h3>
-
-      <div className="skill-tags">
-        <span>Java 17</span>
-        <span>Spring</span>
-        <span>Spring Boot</span>
-        <span>Spring MVC</span>
-        <span>MyBatis</span>
-        <span>JPA</span>
-      </div>
-
-      <p>
-        웹 백엔드 API, 업무 로직, 외부 시스템 연동 및
-        배치 처리 구현 경험이 있습니다.
-      </p>
-    </article>
-
-    <article className="skill-card reveal">
-      <div className="skill-icon">
-        <FaDatabase />
-      </div>
-      <span className="skill-label">Database</span>
-      <h3>RDBMS</h3>
-
-      <div className="skill-tags">
-        <span>Oracle</span>
-        <span>MySQL</span>
-        <span>MariaDB</span>
-        <span>SQL</span>
-      </div>
-
-      <p>
-        업무 데이터 조회·저장, SQL 작성,
-        데이터 정합성 확인 및 운영 데이터 분석 경험이 있습니다.
-      </p>
-    </article>
-
-    <article className="skill-card reveal">
-      <div className="skill-icon">
-        <FaNetworkWired />
-      </div>
-      <span className="skill-label">Integration</span>
-      <h3>API / Batch</h3>
-
-      <div className="skill-tags">
-        <span>REST API</span>
-        <span>External API</span>
-        <span>Batch</span>
-        <span>Scheduler</span>
-        <span>Data Sync</span>
-      </div>
-
-      <p>
-        외부 API 통신과 상태별 배치 처리,
-        대량 데이터 동기화 및 재처리 구조를 구현했습니다.
-      </p>
-    </article>
-
-    <article className="skill-card reveal">
-      <div className="skill-icon">
-        <FaServer />
-      </div>
-      <span className="skill-label">Infrastructure</span>
-      <h3>Server / Deployment</h3>
-
-      <div className="skill-tags">
-        <span>Linux</span>
-        <span>Nginx</span>
-        <span>Tomcat</span>
-        <span>JEUS</span>
-        <span>AWS Lightsail</span>
-      </div>
-
-      <p>
-        서버 배포와 운영 이슈 대응 경험이 있으며,
-        AWS Lightsail은 개인 프로젝트 배포 과정에서 직접 구성했습니다.
-      </p>
-    </article>
-
-    <article className="skill-card reveal">
-      <div className="skill-icon">
-        <FaTools />
-      </div>
-      <span className="skill-label">Tools</span>
-      <h3>Development Tools</h3>
-
-      <div className="skill-tags">
-        <span>Git</span>
-        <span>Gradle</span>
-        <span>Maven</span>
-        <span>Jira</span>
-        <span>DBeaver</span>
-        <span>Postman</span>
-      </div>
-
-      <p>
-        형상관리, 빌드, API 테스트,
-        DB 조회 및 협업 도구를 실무에서 사용했습니다.
-      </p>
-    </article>
-
-    <article className="skill-card reveal">
-      <div className="skill-icon">
-        <FaDesktop />
-      </div>
-      <span className="skill-label">Frontend</span>
-      <h3>Web UI</h3>
-
-      <div className="skill-tags">
-        <span>JSP</span>
-        <span>Thymeleaf</span>
-        <span>JavaScript</span>
-        <span>jQuery</span>
-        <span>React</span>
-      </div>
-
-      <p>
-        백엔드 업무와 함께 JSP/Thymeleaf 기반 화면을 다뤘으며,
-        React는 개인 프로젝트에서 사용했습니다.
-      </p>
-    </article>
-  </div>
-</section>
-
-       <section id="experience" className="section content-section">
-  <div className="section-heading split-heading">
-    <div>
-      <p className="eyebrow">EXPERIENCE</p>
-      <h2>주요 경력</h2>
-    </div>
-
-    <p className="section-description">
-      Java / Spring 기반 백엔드 개발과
-      외부 시스템 연동, 배치 처리, 운영 업무를 경험했습니다.
-    </p>
-  </div>
-
-  <div className="timeline">
-    <article className="timeline-item reveal">
-      <div className="timeline-marker">
-        <span />
-      </div>
-
-      <div className="timeline-period">
-        <span>2023.01 — 2026.09</span>
-        <strong>3년 9개월</strong>
-      </div>
-
-      <div className="timeline-content">
-       <div className="timeline-title-row">
-        <div className="company-heading">
-          <div className="company-badge">DJ</div>
-
-          <div>
-            <h3>드제이</h3>
-            <p>시스템개발본부 · 책임연구원</p>
-          </div>
-        </div>
-
-        <span className="timeline-badge">Backend Developer</span>
-      </div>
-
-        <p className="timeline-summary">
-          이커머스, 사내 업무 시스템, 제조 시스템 등 다양한 도메인에서
-          API 개발, 외부 시스템 연동, 배치·스케줄러 개발,
-          서버 운영 및 장애 대응 업무를 수행했습니다.
-        </p>
-
-        <div className="timeline-tags">
-          <span>Java</span>
-          <span>Spring Boot</span>
-          <span>Oracle</span>
-          <span>MariaDB</span>
-          <span>MySQL</span>
-          <span>Batch</span>
-          <span>External API</span>
-          <span>JEUS</span>
-        </div>
-      </div>
-    </article>
-
-    <article className="timeline-item reveal">
-      <div className="timeline-marker">
-        <span />
-      </div>
-
-      <div className="timeline-period">
-        <span>2021.10 — 2022.11</span>
-        <strong>1년 2개월</strong>
-      </div>
-
-      <div className="timeline-content">
-        <div className="timeline-title-row">
-      <div className="company-heading">
-        <div className="company-badge">KW</div>
-
-        <div>
-          <h3>기웅정보통신</h3>
-          <p>솔루션개발팀 · 사원</p>
-        </div>
-      </div>
-
-      <span className="timeline-badge">Web Developer</span>
-    </div>
-
-        <p className="timeline-summary">
-          전자세금계산서 발행 서비스와 ERP 시스템을 개발하며
-          인증서 관련 로직, API 개발, 대용량 처리,
-          시스템 간 인터페이스 연동 및 쿼리 개선 업무를 담당했습니다.
-        </p>
-
-        <div className="timeline-tags">
-          <span>Java</span>
-          <span>Spring</span>
-          <span>Spring Boot</span>
-          <span>MSSQL</span>
-          <span>ERP</span>
-          <span>Certificate API</span>
-          <span>Large Data</span>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <div className="career-extra">
-  <article className="reveal">
-    <div className="career-extra-icon">
-      <FaGraduationCap />
-    </div>
-
-    <span>EDUCATION</span>
-    <strong>Java & Spring Framework 개발자 양성과정</strong>
-    <p>그린아카데미 · 2021.04 — 2021.09</p>
-  </article>
-
-  <article className="reveal">
-    <div className="career-extra-icon">
-      <FaCertificate />
-    </div>
-
-    <span>CERTIFICATION</span>
-    <strong>네트워크관리사 2급</strong>
-    <p>한국정보통신자격협회 · 2018.09</p>
-  </article>
-
-  <article className="reveal">
-    <div className="career-extra-icon">
-      <FaGlobeAsia />
-    </div>
-
-    <span>OVERSEAS</span>
-    <strong>Hungary / China</strong>
-    <p>해외 공장 네트워크 인프라 구축 지원 및 통신 환경 구성</p>
-  </article>
-</div>
-</section>
-
-<section id="projects" className="section content-section">
-  <div className="section-heading split-heading">
-    <div>
-      <p className="eyebrow">PROJECTS</p>
-      <h2>주요 프로젝트</h2>
-    </div>
-
-    <p className="section-description">
-      실무 프로젝트와 개인 프로젝트를 구분해 정리했습니다.
-    </p>
-  </div>
-
-  <div className="project-category">
-    <div className="project-category-heading">
-      <span>01</span>
-      <h3>Work Projects</h3>
-    </div>
-
-    <div className="work-project-grid">
-      <article id="project-healerbi"  className="work-project-card reveal">
-        <div className="project-top">
-          <span className="project-company">드제이</span>
-          <span className="project-kind">E-Commerce</span>
-        </div>
-
-        <div className="project-icon">
-          <FaShoppingCart />
-        </div>
-        <h4>넷마블 힐러비 DNA</h4>
-
-        <p>
-          사용자 DNA 채취 후 샘플 및 상품 구매가 가능한
-          이커머스 쇼핑몰 프로젝트입니다.
-        </p>
-
-        <ul>
-          <li>배송 및 주문 관련 배치 / 스케줄러 개발</li>
-          <li>외부 배송 API 기반 주문 처리 프로세스 구현</li>
-          <li>주문 상태 기반 배치 로직 개발</li>
-          <li>JSP 기반 화면 기능 개발 및 수정</li>
-          <li>고객사 및 외부 업체 협업</li>
-        </ul>
-
-        <div className="project-stack">
-          <span>Java</span>
-          <span>Spring</span>
-          <span>Spring Boot</span>
-          <span>MySQL</span>
-          <span>JavaScript</span>
-        </div>
-      </article>
-
-      <article className="work-project-card reveal">
-        <div className="project-top">
-          <span className="project-company">드제이</span>
-          <span className="project-kind">Internal System</span>
-        </div>
-
-        <div className="project-icon">
-          <FaFileSignature />
-        </div>
-        <h4>ECS 연봉계약시스템</h4>
-
-        <p>
-          사내 연봉 계약 업무를 전자화한 계약 시스템 구축 프로젝트입니다.
-        </p>
-
-        <ul>
-          <li>백엔드 / 프론트엔드 기능 개발</li>
-          <li>외부 전자서명 API 연동</li>
-          <li>전자서명 계약 플로우 구현</li>
-          <li>외부 시스템 인터페이스 개발</li>
-          <li>화면 기능 및 업무 흐름 개선</li>
-        </ul>
-
-        <div className="project-stack">
-          <span>Java</span>
-          <span>Spring Boot</span>
-          <span>MariaDB</span>
-          <span>Thymeleaf</span>
-          <span>JavaScript</span>
-        </div>
-      </article>
-
-      <article id="project-mems"  className="work-project-card reveal">
-        <div className="project-top">
-          <span className="project-company">드제이</span>
-          <span className="project-kind">Manufacturing</span>
-        </div>
-
-        <div className="project-icon">
-          <FaIndustry />
-        </div>
-        <h4>삼성SDI mEMS / mMES</h4>
-
-        <p>
-          제조 현장에서 사용되는 모바일 연동 시스템의
-          개발 및 운영 업무를 수행했습니다.
-        </p>
-
-        <ul>
-          <li>mEMS / mMES 백엔드 개발 및 운영</li>
-          <li>모바일 연동 API 개발 및 개선</li>
-          <li>JSP 화면 기능 개선 및 유지보수</li>
-          <li>서버 환경 설정 및 운영 관리</li>
-          <li>로그 및 메모리 분석 기반 장애 대응</li>
-        </ul>
-
-        <div className="project-stack">
-          <span>Java</span>
-          <span>Spring</span>
-          <span>Spring Boot</span>
-          <span>Oracle</span>
-          <span>JSP</span>
-        </div>
-      </article>
-
-      <article className="work-project-card reveal">
-        <div className="project-top">
-          <span className="project-company">드제이</span>
-          <span className="project-kind">Web Service</span>
-        </div>
-
-        <div className="project-icon">
-          <FaUserCog />
-        </div>
-        <h4>42dot 어드민 / 유저 사이트</h4>
-
-        <p>
-          어드민과 사용자 사이트 구축을 위한
-          API 및 화면 기능 개발 프로젝트입니다.
-        </p>
-
-        <ul>
-          <li>어드민 / 유저 사이트 API 개발</li>
-          <li>화면 기능 구현 및 요구사항 반영</li>
-          <li>기능 수정 및 화면 개발</li>
-          <li>협력 업체 및 팀원과 개발 일정 조율</li>
-        </ul>
-
-        <div className="project-stack">
-          <span>Java</span>
-          <span>Spring Boot</span>
-          <span>MySQL</span>
-          <span>Thymeleaf</span>
-          <span>JavaScript</span>
-        </div>
-      </article>
-
-      <article className="work-project-card wide-project reveal">
-        <div className="project-top">
-          <span className="project-company">기웅정보통신</span>
-          <span className="project-kind">Solution</span>
-        </div>
-
-        <div className="project-icon">
-          <FaFileInvoiceDollar />
-        </div>
-        <h4>XPERP / BillMATE</h4>
-
-        <p>
-          전자세금계산서 발행 및 ERP 연동 서비스를 개발하고
-          대용량 처리 성능 개선 업무를 수행했습니다.
-        </p>
-
-        <ul>
-          <li>전자세금계산서 발행 서비스 백엔드 개발</li>
-          <li>인증서 관련 로직 및 API 개발</li>
-          <li>대용량 전자세금계산서 발행 프로세스 개발</li>
-          <li>ERP 및 시스템 간 인터페이스 연동</li>
-          <li>쿼리 / 호출 방식 개선 및 로그 분석</li>
-        </ul>
-
-        <div className="project-stack">
-          <span>Java</span>
-          <span>Spring</span>
-          <span>Spring Boot</span>
-          <span>MSSQL</span>
-          <span>JavaScript</span>
-        </div>
-      </article>
-    </div>
-  </div>
-
-  <div className="project-category personal-category">
-    <div className="project-category-heading">
-      <span>02</span>
-      <h3>Personal Project</h3>
-    </div>
-
-    <article id="project-parkeasy"  className="featured-project reveal">
-      <div className="featured-project-copy">
-        <div className="project-top">
-          <span className="personal-badge">Featured</span>
-          <span className="project-kind">Personal Project</span>
-        </div>
-
-        <h3>ParkEasy</h3>
-
-        <p className="featured-subtitle">
-          공공데이터 기반 현재 위치 주변 주차장 검색 서비스
-        </p>
-
-        <p className="featured-description">
-          전국 단위 공공 주차장 데이터를 수집·정제하고,
-          사용자의 현재 위치를 기준으로 주변 주차장을 탐색할 수 있도록
-          구현한 개인 프로젝트입니다.
-        </p>
-
-        <div className="featured-points">
-          <div>
-            <strong>267K+</strong>
-            <span>주차장 시설 데이터</span>
-          </div>
-
-          <div>
-            <strong>Batch</strong>
-            <span>페이지 기반 데이터 수집</span>
-          </div>
-
-          <div>
-            <strong>AWS</strong>
-            <span>Lightsail 직접 배포</span>
-          </div>
-
-          <div>
-            <strong>HTTPS</strong>
-            <span>실서비스 운영</span>
-          </div>
-        </div>
-
-        <div className="project-actions">
-          <a
-            href="https://parkeasy.kr"
-            target="_blank"
-            rel="noreferrer"
-            className="btn primary"
-          >
-            Live Demo
+        <section className="quick-links section" aria-label="포트폴리오 바로가기">
+          <a href="#experience">
+            <strong>Experience</strong>
+            <span>경력과 담당 업무</span>
+            <b>→</b>
           </a>
-
-          <a
-            href="https://github.com/jinyounghwan/parkeasy"
-            target="_blank"
-            rel="noreferrer"
-            className="btn secondary"
-          >
-            GitHub
+          <a href="#projects">
+            <strong>Projects</strong>
+            <span>프로젝트와 실제 기여</span>
+            <b>→</b>
           </a>
-        </div>
-      </div>
+          <a href="#troubleshooting">
+            <strong>Troubleshooting</strong>
+            <span>운영 문제 해결 사례</span>
+            <b>→</b>
+          </a>
+          <a href="#contact">
+            <strong>Contact</strong>
+            <span>연락처와 문서</span>
+            <b>→</b>
+          </a>
+        </section>
 
-     <div className="featured-project-visual">
-  <div className="project-device-stage">
-    <div className="project-browser">
-      <div className="project-browser-header">
-        <div className="browser-dots">
-          <span />
-          <span />
-          <span />
-        </div>
+        <section id="experience" className="section content-section">
+          <SectionIntro
+            kicker="EXPERIENCE"
+            title="경력"
+            body="프로젝트를 개발하는 것뿐 아니라 실제 운영 환경에서 유지하고 개선하는 업무까지 경험했습니다."
+          />
 
-        <span>https://parkeasy.kr</span>
-      </div>
+          <div className="experience-list">
+            <article className="experience-card">
+              <div className="experience-date">
+                <strong>2023.01 — 2026.09</strong>
+                <span>3년 9개월</span>
+              </div>
+              <div className="experience-body">
+                <div className="experience-heading">
+                  <div>
+                    <h3>드제이</h3>
+                    <p>시스템개발본부 · 책임연구원</p>
+                  </div>
+                  <span>Backend Developer</span>
+                </div>
+                <p className="experience-summary">
+                  제조 시스템, 이커머스, 전자계약, 사내 업무 시스템에서 Java/Spring 기반 백엔드 개발을 수행했습니다.
+                  REST API, 외부 시스템 연동, 배치·스케줄러, 데이터 처리, JEUS/Tomcat 운영과 장애 대응을 담당했습니다.
+                </p>
+                <ChipRow items={['Java', 'Spring Boot', 'Oracle', 'MariaDB', 'Batch', 'External API', 'JEUS']} />
+              </div>
+            </article>
 
-      <img
-        src="/images/parkeasy-main.png"
-        alt="ParkEasy 데스크톱 서비스 화면"
-        className="project-screen"
-      />
-    </div>
+            <article className="experience-card">
+              <div className="experience-date">
+                <strong>2021.10 — 2022.11</strong>
+                <span>1년 2개월</span>
+              </div>
+              <div className="experience-body">
+                <div className="experience-heading">
+                  <div>
+                    <h3>기웅정보통신</h3>
+                    <p>솔루션개발팀 · 사원</p>
+                  </div>
+                  <span>Web Developer</span>
+                </div>
+                <p className="experience-summary">
+                  전자세금계산서 발행 서비스와 ERP 시스템을 개발하며 인증서 관련 로직과 API, 대용량 발행 처리,
+                  시스템 간 인터페이스 연동, SQL 및 호출 구조 개선 업무를 수행했습니다.
+                </p>
+                <ChipRow items={['Java', 'Spring', 'Spring Boot', 'MSSQL', 'ERP', 'Interface']} />
+              </div>
+            </article>
+          </div>
+        </section>
 
-    <div className="mobile-mockup">
-      <div className="mobile-notch" />
+        <section id="projects" className="section content-section">
+          <SectionIntro
+            kicker="PROJECTS"
+            title="주요 프로젝트"
+            body="이미지보다 실제 담당 업무와 기술적 기여가 바로 보이도록 구성했습니다."
+          />
 
-      <img
-        src="/images/parkeasy-mobile.png"
-        alt="ParkEasy 모바일 서비스 화면"
-      />
-    </div>
-  </div>
-</div>
-    </article>
-  </div>
-</section>
+          <div className="project-list">
+            <ProjectCard
+              icon={<FaIndustry />}
+              company="드제이"
+              kind="Manufacturing"
+              title="삼성SDI mEMS / mMES"
+              description="제조 현장에서 사용하는 모바일 연동 시스템의 백엔드 개발과 운영을 담당했습니다. REST API, 데이터 처리, 화면 기능 개선뿐 아니라 JEUS/Tomcat 환경의 서버 운영과 로그·메모리·DB 커넥션 관련 이슈를 확인하며 서비스 안정화 업무를 수행했습니다."
+              contributions={[
+                '모바일 연동 REST API 개발 및 기존 기능 개선',
+                '다계정·PDA·대용량 업로드 관련 기능 개발과 운영',
+                'Oracle SQL 작성 및 운영 데이터 확인',
+                'JEUS/Tomcat 서버 운영과 장애 원인 분석',
+              ]}
+              tags={['Java', 'Spring', 'Oracle', 'MyBatis', 'JEUS']}
+            />
 
-<section id="troubleshooting" className="section content-section">
-  <div className="section-heading split-heading">
-    <div>
-      <p className="eyebrow">TROUBLESHOOTING</p>
-      <h2>문제 해결 경험</h2>
-    </div>
+            <ProjectCard
+              icon={<FaShoppingCart />}
+              company="드제이"
+              kind="E-Commerce"
+              title="넷마블 힐러비 DNA"
+              description="DNA 채취 후 상품을 구매하는 이커머스 서비스에서 주문·배송 처리 기능을 개발했습니다. 주문 상태에 따라 반복 업무가 자동으로 처리되도록 Batch/Scheduler를 구성하고, 외부 택배사 API를 연동해 주문과 배송 상태가 이어지도록 구현했습니다."
+              contributions={[
+                '주문·배송 Batch 및 Scheduler 개발',
+                '외부 배송 API 기반 주문 처리 프로세스 구현',
+                '주문 상태별 처리 로직과 예외 흐름 개발',
+                'JSP 화면 기능 수정 및 고객사·외부 업체 협업',
+              ]}
+              tags={['Java', 'Spring Boot', 'MySQL', 'Batch', 'REST API']}
+            />
 
-    <p className="section-description">
-      단순히 오류를 처리하는 데서 끝나지 않고,
-      원인을 분석하고 재발 가능성을 줄이는 방향으로 해결해왔습니다.
-    </p>
-  </div>
+            <ProjectCard
+              icon={<FaFileSignature />}
+              company="드제이"
+              kind="e-Contract"
+              title="ECS 연봉계약시스템"
+              description="사내 연봉계약 업무를 전자화한 시스템으로 백엔드와 화면 기능을 함께 개발했습니다. 외부 전자서명 API를 연동하고 계약 생성부터 서명 상태 확인까지의 업무 흐름을 구현해 기존 업무가 시스템에서 처리될 수 있도록 기능을 개선했습니다."
+              contributions={[
+                '외부 전자서명 API 연동 및 계약 상태 처리',
+                '백엔드·프론트엔드 기능 개발',
+                '외부 시스템 인터페이스 구현',
+                '업무 프로세스 및 화면 기능 개선',
+              ]}
+              tags={['Java', 'Spring Boot', 'MariaDB', 'Thymeleaf', 'JavaScript']}
+            />
 
-  <div className="trouble-grid">
-    <article className="trouble-card reveal">
-      <div className="trouble-top">
-        <span className="trouble-index">CASE 01</span>
-        <span className="trouble-type">DATA SYNC</span>
-      </div>
+            <ProjectCard
+              icon={<FaUserCog />}
+              company="드제이"
+              kind="Web Service"
+              title="42dot 어드민 / 유저 사이트"
+              description="어드민과 사용자 사이트 구축 프로젝트에서 API와 화면 기능을 개발했습니다. 요구사항에 맞춰 기능을 구현하고 수정하면서 협력 업체 및 팀원과 일정과 인터페이스를 조율했습니다."
+              contributions={[
+                '어드민 / 사용자 사이트 API 개발',
+                '화면 기능 구현 및 요구사항 반영',
+                '기능 수정 및 화면 개발',
+                '협력 업체 및 팀 커뮤니케이션',
+              ]}
+              tags={['Java', 'Spring Boot', 'MySQL', 'Thymeleaf', 'JavaScript']}
+            />
 
-      <h3>대량 공공데이터 수집 실패 복구</h3>
+            <ProjectCard
+              icon={<FaFileInvoiceDollar />}
+              company="기웅정보통신"
+              kind="ERP / Tax Invoice"
+              title="XPERP / BillMATE"
+              description="전자세금계산서 발행 서비스와 ERP 시스템을 개발했습니다. 인증서 관련 로직과 API, 대용량 전자세금계산서 발행 프로세스, ERP 연동 기능을 구현하고 운영 로그와 SQL을 확인하며 처리 구조를 개선했습니다."
+              contributions={[
+                '전자세금계산서 발행 서비스 백엔드 개발',
+                '인증서 관련 로직 및 API 개발',
+                '대용량 발행 프로세스와 ERP 인터페이스 구현',
+                '쿼리·호출 방식 개선 및 운영 로그 분석',
+              ]}
+              tags={['Java', 'Spring', 'Spring Boot', 'MSSQL', 'JavaScript']}
+            />
 
-      <div className="trouble-flow">
-        <div className="trouble-step">
-          <span className="step-label">Problem</span>
-          <p>
-            특정 페이지 요청이 실패하면 전체 동기화를
-            처음부터 다시 수행해야 하는 문제가 있었습니다.
-          </p>
-        </div>
+            <article className="project-card personal-project">
+              <div className="project-icon">
+                <FaParking />
+              </div>
+              <div className="project-main">
+                <div className="project-meta">
+                  <span>Personal Project</span>
+                  <b>ParkEasy</b>
+                </div>
+                <h3>공공데이터 기반 주변 주차장 검색 서비스</h3>
+                <p className="project-description">
+                  공공 주차장 데이터를 수집·정제해 내부 DB에 저장하고 사용자의 위치를 기준으로 주변 주차장을 조회하는 서비스입니다.
+                  Spring Boot API와 Batch/Scheduler를 구성하고 AWS Lightsail에 배포했으며, Nginx Reverse Proxy,
+                  HTTPS, systemd 기반 백엔드 운영까지 직접 구성했습니다.
+                </p>
+                <div className="project-contribution">
+                  <strong>주요 기여</strong>
+                  <ul>
+                    <li>공공데이터 페이지 단위 수집·동기화 및 실패 구간 재처리 구조 구현</li>
+                    <li>위치 기반 주변 주차장 조회 API와 관련 데이터 일괄 조회 구조 구현</li>
+                    <li>AWS Lightsail · Nginx · HTTPS · systemd 직접 구성</li>
+                    <li>프론트 정적 서비스와 백엔드 API를 분리해 운영</li>
+                  </ul>
+                </div>
+                <div className="project-links">
+                  <a href="https://parkeasy.kr" target="_blank" rel="noreferrer">
+                    Live Demo <FaExternalLinkAlt />
+                  </a>
+                  <a href="https://github.com/jinyounghwan/parkeasy" target="_blank" rel="noreferrer">
+                    GitHub <FaGithub />
+                  </a>
+                </div>
+                <ChipRow items={['Java 17', 'Spring Boot', 'JPA', 'MySQL', 'AWS Lightsail', 'Nginx']} />
+              </div>
+            </article>
+          </div>
+        </section>
 
-        <span className="flow-arrow">→</span>
+        <section id="troubleshooting" className="section content-section">
+          <SectionIntro
+            kicker="TROUBLESHOOTING"
+            title="문제 해결 경험"
+            body="운영 중 발생한 문제를 로그, 데이터, 서버 환경까지 범위를 넓혀 확인해왔습니다."
+          />
 
-        <div className="trouble-step">
-          <span className="step-label">Solution</span>
-          <p>
-            페이지 단위 처리, 진행 상태 저장,
-            실패 페이지 기록 및 Retry 구조를 적용했습니다.
-          </p>
-        </div>
+          <div className="trouble-list">
+            <Trouble
+              icon={<FaSyncAlt />}
+              type="DATA SYNC"
+              title="대량 공공데이터 수집 실패 복구"
+              problem="특정 페이지 실패 시 전체 동기화를 처음부터 다시 수행해야 했습니다."
+              solution="페이지 단위 처리, 진행 상태 저장, 실패 페이지 기록 및 Retry 구조를 적용해 실패 구간 중심으로 재처리할 수 있도록 변경했습니다."
+            />
+            <Trouble
+              icon={<FaSearch />}
+              type="QUERY"
+              title="주변 주차장 조회 구조 개선"
+              problem="시설별 운영정보와 실시간 정보를 개별 조회하면서 조회 대상 증가에 따라 Query가 늘어날 수 있었습니다."
+              solution="시설 ID 목록을 기준으로 관련 데이터를 일괄 조회하도록 바꿔 불필요한 반복 조회를 줄였습니다."
+            />
+            <Trouble
+              icon={<FaNetworkWired />}
+              type="NETWORK"
+              title="외부 HTTPS API 서버 통신 문제"
+              problem="로컬에서는 정상 호출되지만 운영 서버에서는 외부 HTTPS API 요청이 실패했습니다."
+              solution="애플리케이션 코드뿐 아니라 Proxy, 방화벽, 서버 네트워크 경로까지 범위를 넓혀 원인 구간을 추적했습니다."
+            />
+            <Trouble
+              icon={<FaServer />}
+              type="OPERATION"
+              title="운영 서버 장애 원인 분석"
+              problem="제조 시스템 운영 중 간헐적인 서버 다운과 응답 이상 현상이 발생했습니다."
+              solution="서버 로그, 메모리 사용량, 애플리케이션 상태와 운영 설정을 함께 확인해 단순 재기동보다 원인 추적 중심으로 대응했습니다."
+            />
+          </div>
+        </section>
 
-        <span className="flow-arrow">→</span>
+        <section id="skills" className="section content-section skills-section">
+          <SectionIntro
+            kicker="SKILLS"
+            title="기술 스택"
+            body="실무 사용 경험과 개인 프로젝트 경험이 섞여 보이지 않도록 구분했습니다."
+          />
 
-        <div className="trouble-step result-step">
-          <span className="step-label">Result</span>
-          <p>
-            전체 재실행 없이 실패 구간 중심으로
-            복구할 수 있는 구조로 개선했습니다.
-          </p>
-        </div>
-      </div>
-
-      <div className="trouble-tags">
-        <span>Batch</span>
-        <span>Retry</span>
-        <span>Checkpoint</span>
-        <span>Data Sync</span>
-      </div>
-    </article>
-
-    <article className="trouble-card reveal">
-      <div className="trouble-top">
-        <span className="trouble-index">CASE 02</span>
-        <span className="trouble-type">QUERY</span>
-      </div>
-
-      <h3>주변 주차장 조회 구조 개선</h3>
-
-      <div className="trouble-flow">
-        <div className="trouble-step">
-          <span className="step-label">Problem</span>
-          <p>
-            시설별 운영정보와 실시간 정보를 개별 조회해
-            조회 대상 증가에 따라 Query가 늘어날 수 있었습니다.
-          </p>
-        </div>
-
-        <span className="flow-arrow">→</span>
-
-        <div className="trouble-step">
-          <span className="step-label">Solution</span>
-          <p>
-            시설 ID 목록을 기준으로
-            Operation / Realtime 데이터를 일괄 조회하도록 변경했습니다.
-          </p>
-        </div>
-
-        <span className="flow-arrow">→</span>
-
-        <div className="trouble-step result-step">
-          <span className="step-label">Result</span>
-          <p>
-            조회 대상에 따라 불필요하게 Query 수가 증가하는
-            구조를 줄였습니다.
-          </p>
-        </div>
-      </div>
-
-      <div className="trouble-tags">
-        <span>JPA</span>
-        <span>Batch Query</span>
-        <span>Performance</span>
-      </div>
-    </article>
-
-    <article className="trouble-card reveal">
-      <div className="trouble-top">
-        <span className="trouble-index">CASE 03</span>
-        <span className="trouble-type">NETWORK</span>
-      </div>
-
-      <h3>외부 HTTPS API 서버 통신 문제</h3>
-
-      <div className="trouble-flow">
-        <div className="trouble-step">
-          <span className="step-label">Problem</span>
-          <p>
-            로컬 Postman에서는 정상 호출되지만
-            운영 서버에서는 외부 HTTPS API 요청이 실패했습니다.
-          </p>
-        </div>
-
-        <span className="flow-arrow">→</span>
-
-        <div className="trouble-step">
-          <span className="step-label">Solution</span>
-          <p>
-            PAC Proxy, Reverse Proxy, 방화벽과
-            서버 네트워크 환경을 함께 점검했습니다.
-          </p>
-        </div>
-
-        <span className="flow-arrow">→</span>
-
-        <div className="trouble-step result-step">
-          <span className="step-label">Result</span>
-          <p>
-            애플리케이션 외부의 네트워크 경로까지
-            범위를 넓혀 장애 원인을 추적했습니다.
-          </p>
-        </div>
-      </div>
-
-      <div className="trouble-tags">
-        <span>HTTPS</span>
-        <span>Proxy</span>
-        <span>Firewall</span>
-        <span>Linux</span>
-      </div>
-    </article>
-
-    <article className="trouble-card reveal">
-      <div className="trouble-top">
-        <span className="trouble-index">CASE 04</span>
-        <span className="trouble-type">OPERATION</span>
-      </div>
-
-      <h3>운영 서버 장애 원인 분석</h3>
-
-      <div className="trouble-flow">
-        <div className="trouble-step">
-          <span className="step-label">Problem</span>
-          <p>
-            제조 시스템 운영 중 간헐적인 서버 다운과
-            응답 이상 현상이 발생했습니다.
-          </p>
-        </div>
-
-        <span className="flow-arrow">→</span>
-
-        <div className="trouble-step">
-          <span className="step-label">Solution</span>
-          <p>
-            서버 로그, 메모리 사용량,
-            애플리케이션 상태와 운영 설정을 함께 분석했습니다.
-          </p>
-        </div>
-
-        <span className="flow-arrow">→</span>
-
-        <div className="trouble-step result-step">
-          <span className="step-label">Result</span>
-          <p>
-            단순 재기동보다 원인 분석과
-            운영 안정화 중심으로 개선했습니다.
-          </p>
-        </div>
-      </div>
-
-      <div className="trouble-tags">
-        <span>Logging</span>
-        <span>Memory</span>
-        <span>Server Ops</span>
-        <span>Monitoring</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="contact" className="section contact-section">
-  <div className="contact-layout">
-    <div className="contact-copy">
-      <p className="eyebrow">CONTACT</p>
-
-      <h2>
-        함께 더 나은 서비스를
-        <br />
-        만들고 싶습니다.
-      </h2>
-
-      <p>
-        새로운 환경에서도 빠르게 구조를 이해하고,
-        문제를 분석하며 꾸준히 개선하는 개발자가 되겠습니다.
-      </p>
-    </div>
-
-    <div className="contact-links">
-      <a
-        href="https://github.com/jinyounghwan"
-        target="_blank"
-        rel="noreferrer"
-        className="contact-item"
-      >
-        <div>
-          <span>GitHub</span>
-          <strong>github.com/jinyounghwan</strong>
-        </div>
-        <span className="contact-arrow">↗</span>
-      </a>
-
-      <a href="mailto:dudghksdl45@gmail.com" className="contact-item">
-        <div>
-          <span>Email</span>
-          <strong>dudghksdl45@gmail.com</strong>
-        </div>
-        <span className="contact-arrow">↗</span>
-      </a>
-
-      <a href="/resume.pdf" target="_blank" rel="noreferrer" className="contact-item">
-        <div>
-          <span>Resume</span>
-          <strong>이력서 다운로드</strong>
-        </div>
-        <span className="contact-arrow">↓</span>
-      </a>
-
-      <a href="/career-description.pdf" target="_blank" rel="noreferrer" className="contact-item">
-        <div>
-          <span>Career Description</span>
-          <strong>경력기술서 다운로드</strong>
-        </div>
-        <span className="contact-arrow">↓</span>
-      </a>
-    </div>
-  </div>
-
-  <footer className="footer">
-    <span>© 2026 Jinyounghwan</span>
-    <span>Backend Developer Portfolio</span>
-  </footer>
-</section>
+          <div className="skill-columns">
+            <article>
+              <FaCode />
+              <h3>Backend</h3>
+              <p>Java 8 · Spring · Spring Boot · Spring MVC · MyBatis</p>
+              <small>Java 17 · JPA는 개인 프로젝트에서 사용</small>
+            </article>
+            <article>
+              <FaDatabase />
+              <h3>Database</h3>
+              <p>Oracle · MySQL · MariaDB · MSSQL · SQL</p>
+              <small>업무 데이터 조회·저장, 정합성 확인, 운영 분석</small>
+            </article>
+            <article>
+              <FaServer />
+              <h3>Infra / Server</h3>
+              <p>Linux · JEUS · Tomcat · Nginx · AWS Lightsail</p>
+              <small>AWS/Nginx는 ParkEasy 배포 과정에서 직접 구성</small>
+            </article>
+            <article>
+              <FaTools />
+              <h3>Tools</h3>
+              <p>Git · Maven · Gradle · DBeaver · Postman · Jira</p>
+              <small>형상관리, 빌드, API 테스트 및 협업</small>
+            </article>
+          </div>
+        </section>
       </main>
+
+      <section id="contact" className="contact">
+        <div className="contact-inner">
+          <div>
+            <p className="section-kicker">CONTACT</p>
+            <h2>
+              백엔드 개발 포지션과
+              <br />
+              프로젝트 관련 문의를 기다립니다.
+            </h2>
+            <p>
+              Java/Spring 기반 개발과 운영 경험을 바탕으로 새로운 환경에서도 빠르게 업무를 파악하고 기여하겠습니다.
+            </p>
+          </div>
+
+          <div className="contact-links">
+            <a href="mailto:dudghksdl45@gmail.com">
+              <FaEnvelope /> dudghksdl45@gmail.com
+            </a>
+            <a href="https://github.com/jinyounghwan" target="_blank" rel="noreferrer">
+              <FaGithub /> github.com/jinyounghwan
+            </a>
+            <a href="https://parkeasy.kr" target="_blank" rel="noreferrer">
+              <FaExternalLinkAlt /> parkeasy.kr
+            </a>
+            <a className="contact-resume" href="/resume.pdf" target="_blank" rel="noreferrer">
+              <FaDownload /> 이력서 다운로드
+            </a>
+          </div>
+        </div>
+
+        <footer>© 2026 Jin Younghwan · Backend Developer</footer>
+      </section>
     </div>
+  )
+}
+
+function SectionIntro({ kicker, title, body }: { kicker: string; title: string; body: string }) {
+  return (
+    <div className="section-side">
+      <p className="section-kicker">{kicker}</p>
+      <h2>{title}</h2>
+      <p>{body}</p>
+    </div>
+  )
+}
+
+function ChipRow({ items }: { items: string[] }) {
+  return (
+    <div className="chip-row">
+      {items.map((item) => (
+        <span key={item}>{item}</span>
+      ))}
+    </div>
+  )
+}
+
+function ProjectCard({
+  icon,
+  company,
+  kind,
+  title,
+  description,
+  contributions,
+  tags,
+}: {
+  icon: ReactNode
+  company: string
+  kind: string
+  title: string
+  description: string
+  contributions: string[]
+  tags: string[]
+}) {
+  return (
+    <article className="project-card">
+      <div className="project-icon">{icon}</div>
+      <div className="project-main">
+        <div className="project-meta">
+          <span>{company}</span>
+          <b>{kind}</b>
+        </div>
+        <h3>{title}</h3>
+        <p className="project-description">{description}</p>
+        <div className="project-contribution">
+          <strong>주요 기여</strong>
+          <ul>
+            {contributions.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <ChipRow items={tags} />
+      </div>
+    </article>
+  )
+}
+
+function Trouble({
+  icon,
+  type,
+  title,
+  problem,
+  solution,
+}: {
+  icon: ReactNode
+  type: string
+  title: string
+  problem: string
+  solution: string
+}) {
+  return (
+    <article className="trouble-card">
+      <div className="trouble-icon">{icon}</div>
+      <div>
+        <span>{type}</span>
+        <h3>{title}</h3>
+        <p>
+          <b>문제</b> {problem}
+        </p>
+        <p>
+          <b>개선</b> {solution}
+        </p>
+      </div>
+    </article>
   )
 }
 
