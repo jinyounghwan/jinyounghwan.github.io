@@ -14,10 +14,8 @@ import {
   FaDatabase,
   FaCode,
   FaClock,
-  FaNetworkWired,
   FaTools,
   FaSyncAlt,
-  FaSearch,
   FaEnvelope,
   FaGithub,
   FaExternalLinkAlt,
@@ -315,10 +313,10 @@ function App() {
               company="드제이"
               kind="Manufacturing"
               title="삼성SDI mEMS / mMES"
-              description="제조 현장에서 사용하는 모바일 연동 시스템의 백엔드 개발과 운영을 담당했습니다. REST API, 데이터 처리, 화면 기능 개선뿐 아니라 JEUS/Tomcat 환경의 서버 운영과 로그·메모리·DB 커넥션 관련 이슈를 확인하며 서비스 안정화 업무를 수행했습니다."
+              description="제조 현장에서 사용하는 모바일 연동 시스템의 백엔드 개발과 운영을 담당했습니다. 모바일 연동 REST API, Oracle 데이터 처리, 화면 기능 개선과 JEUS/Tomcat 운영 및 장애 대응 업무를 수행했습니다."
               contributions={[
                 '모바일 연동 REST API 개발 및 기존 기능 개선',
-                '다계정·PDA·대용량 업로드 관련 기능 개발과 운영',
+                'PDA·대용량 업로드 관련 기능 개발과 운영',
                 'Oracle SQL 작성 및 운영 데이터 확인',
                 'JEUS/Tomcat 서버 운영과 장애 원인 분석',
               ]}
@@ -450,53 +448,53 @@ function App() {
           <div className="case-list">
             <article className="case-row">
               <div className="case-index">01</div>
-              <div className="case-type"><FaSyncAlt /><span>DATA SYNC</span></div>
+              <div className="case-type"><FaDatabase /><span>DATABASE</span></div>
               <div className="case-main">
-                <h3>대량 공공데이터 수집 실패 복구</h3>
-                <p>특정 페이지 실패 시 전체 동기화를 처음부터 다시 수행해야 했던 구조를 페이지 단위 처리와 진행 상태 저장 방식으로 변경했습니다.</p>
+                <h3>DB Connection Timeout 원인 확인</h3>
+                <p>제조 시스템 운영 중 DB 연결 관련 이슈가 발생했을 때 애플리케이션 로그와 HikariCP 설정을 함께 확인하며 원인 구간을 점검했습니다.</p>
               </div>
               <div className="case-result">
-                <strong>개선</strong>
-                <span>실패 구간만 재처리할 수 있도록 Retry 구조 적용</span>
+                <strong>확인 항목</strong>
+                <span>Connection Timeout · Pool 설정 · 운영 로그</span>
               </div>
             </article>
 
             <article className="case-row">
               <div className="case-index">02</div>
-              <div className="case-type"><FaSearch /><span>QUERY</span></div>
+              <div className="case-type"><FaFileSignature /><span>INTEGRATION</span></div>
               <div className="case-main">
-                <h3>주변 주차장 조회 구조 개선</h3>
-                <p>시설별 운영정보와 실시간 정보를 개별 조회하던 구조를 시설 ID 목록 기준의 일괄 조회 방식으로 변경했습니다.</p>
+                <h3>외부 전자서명 API 연동 처리</h3>
+                <p>연봉계약시스템에서 외부 전자서명 API를 연동하고 계약 상태에 따라 업무 흐름이 이어지도록 기능을 구현하고 운영 과정의 연동 이슈를 확인했습니다.</p>
               </div>
               <div className="case-result">
-                <strong>개선</strong>
-                <span>불필요한 반복 조회와 Query 증가 가능성 축소</span>
+                <strong>대상</strong>
+                <span>전자서명 API · 계약 상태 처리 · 외부 시스템 연동</span>
               </div>
             </article>
 
             <article className="case-row">
               <div className="case-index">03</div>
-              <div className="case-type"><FaNetworkWired /><span>NETWORK</span></div>
+              <div className="case-type"><FaServer /><span>OPERATION</span></div>
               <div className="case-main">
-                <h3>외부 HTTPS API 서버 통신 문제</h3>
-                <p>로컬에서는 정상 동작하지만 운영 서버에서만 실패하는 문제를 애플리케이션 코드 밖의 네트워크 경로까지 범위를 넓혀 추적했습니다.</p>
+                <h3>운영 로그 기반 장애 대응</h3>
+                <p>제조 시스템 운영 중 발생한 장애에 대해 서버 상태와 애플리케이션 로그를 확인하고 JEUS/Tomcat 환경에서 원인을 추적하며 대응했습니다.</p>
               </div>
               <div className="case-result">
-                <strong>분석 범위</strong>
-                <span>Proxy · 방화벽 · 서버 네트워크 경로 확인</span>
+                <strong>대응 범위</strong>
+                <span>서버 상태 · 애플리케이션 로그 · JEUS / Tomcat</span>
               </div>
             </article>
 
             <article className="case-row">
               <div className="case-index">04</div>
-              <div className="case-type"><FaServer /><span>OPERATION</span></div>
+              <div className="case-type"><FaSyncAlt /><span>DATA SYNC</span></div>
               <div className="case-main">
-                <h3>운영 서버 장애 원인 분석</h3>
-                <p>간헐적인 서버 다운과 응답 이상 현상에 대해 로그, 메모리 사용량, 애플리케이션 상태와 운영 설정을 함께 확인했습니다.</p>
+                <h3>공공데이터 수집 실패 구간 재처리</h3>
+                <p>ParkEasy에서 특정 페이지 수집 실패 시 전체 동기화를 다시 수행하지 않도록 페이지 단위 처리와 진행 상태 저장 방식을 적용했습니다.</p>
               </div>
               <div className="case-result">
-                <strong>대응 방식</strong>
-                <span>단순 재기동보다 원인 추적 중심으로 대응</span>
+                <strong>개선</strong>
+                <span>실패 구간 중심 Retry · 수집 진행 상태 관리</span>
               </div>
             </article>
           </div>
@@ -506,19 +504,20 @@ function App() {
           <SectionIntro
             kicker="SKILLS"
             title="기술 스택"
-            body="실무 사용 경험과 개인 프로젝트 경험이 섞여 보이지 않도록 구분했습니다."
+            body=""
           />
 
           <div className="skill-board">
             <article>
               <div className="skill-heading"><FaCode /><h3>Backend</h3></div>
               <div className="skill-tags">
-                <span>Java 8 / 17</span>
+                <span>Java</span>
                 <span>Spring</span>
                 <span>Spring Boot</span>
                 <span>Spring MVC</span>
                 <span>MyBatis</span>
-                <span>JPA</span>
+                <span>JSP / JSTL</span>
+                <span>Thymeleaf</span>
               </div>
             </article>
 
@@ -539,8 +538,6 @@ function App() {
                 <span>Linux</span>
                 <span>JEUS</span>
                 <span>Tomcat</span>
-                <span>Nginx</span>
-                <span>AWS Lightsail</span>
               </div>
             </article>
 
@@ -548,11 +545,13 @@ function App() {
               <div className="skill-heading"><FaTools /><h3>Tools</h3></div>
               <div className="skill-tags">
                 <span>Git</span>
+                <span>SVN</span>
                 <span>Maven</span>
                 <span>Gradle</span>
                 <span>DBeaver</span>
-                <span>Postman</span>
+                <span>JMeter</span>
                 <span>Jira</span>
+                <span>Confluence</span>
               </div>
             </article>
           </div>
@@ -600,7 +599,7 @@ function SectionIntro({ kicker, title, body }: { kicker: string; title: string; 
     <div className="section-side">
       <p className="section-kicker">{kicker}</p>
       <h2>{title}</h2>
-      <p>{body}</p>
+      {body && <p>{body}</p>}
     </div>
   )
 }
