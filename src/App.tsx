@@ -120,17 +120,17 @@ function App() {
               <div>
                 <dt>Experience</dt>
                 <dd>4년 11개월</dd>
-                <span>백엔드 개발 경력</span>
+                <span>Backend Experience</span>
               </div>
               <div>
                 <dt>Main Stack</dt>
-                <dd>Java / Spring</dd>
-                <span>주요 기술 스택</span>
+                <dd>Java · Spring</dd>
+                <span>Primary Stack</span>
               </div>
               <div>
-                <dt>Core</dt>
-                <dd>API · Batch · 운영</dd>
-                <span>핵심 경험 영역</span>
+                <dt>Core Experience</dt>
+                <dd>API · Batch · Ops</dd>
+                <span>Integration & Operation</span>
               </div>
             </dl>
           </div>
@@ -507,53 +507,80 @@ function App() {
             body=""
           />
 
-          <div className="skill-board">
-            <article>
-              <div className="skill-heading"><FaCode /><h3>Backend</h3></div>
-              <div className="skill-tags">
-                <span>Java</span>
-                <span>Spring</span>
+          <div className="skills-wrap">
+            <div className="skills-group">
+              <div className="skills-group-title">
+                <span>WORK EXPERIENCE</span>
+                <p>실무에서 사용한 기술</p>
+              </div>
+
+              <div className="skill-board">
+                <article>
+                  <div className="skill-heading"><FaCode /><h3>Backend</h3></div>
+                  <div className="skill-tags">
+                    <span>Java</span>
+                    <span>Spring</span>
+                    <span>Spring Boot</span>
+                    <span>Spring MVC</span>
+                    <span>MyBatis</span>
+                    <span>JSP / JSTL</span>
+                    <span>Thymeleaf</span>
+                  </div>
+                </article>
+
+                <article>
+                  <div className="skill-heading"><FaDatabase /><h3>Database</h3></div>
+                  <div className="skill-tags">
+                    <span>Oracle</span>
+                    <span>MySQL</span>
+                    <span>MariaDB</span>
+                    <span>MSSQL</span>
+                    <span>SQL</span>
+                  </div>
+                </article>
+
+                <article>
+                  <div className="skill-heading"><FaServer /><h3>Infra / Server</h3></div>
+                  <div className="skill-tags">
+                    <span>Linux</span>
+                    <span>JEUS</span>
+                    <span>Tomcat</span>
+                  </div>
+                </article>
+
+                <article>
+                  <div className="skill-heading"><FaTools /><h3>Tools</h3></div>
+                  <div className="skill-tags">
+                    <span>Git</span>
+                    <span>SVN</span>
+                    <span>Maven</span>
+                    <span>Gradle</span>
+                    <span>DBeaver</span>
+                    <span>JMeter</span>
+                    <span>Jira</span>
+                    <span>Confluence</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div className="skills-group personal-skills">
+              <div className="skills-group-title">
+                <span>PERSONAL PROJECT</span>
+                <p>ParkEasy에서 직접 사용한 기술</p>
+              </div>
+
+              <div className="personal-skill-row">
+                <span>Java 17</span>
                 <span>Spring Boot</span>
-                <span>Spring MVC</span>
-                <span>MyBatis</span>
-                <span>JSP / JSTL</span>
-                <span>Thymeleaf</span>
-              </div>
-            </article>
-
-            <article>
-              <div className="skill-heading"><FaDatabase /><h3>Database</h3></div>
-              <div className="skill-tags">
-                <span>Oracle</span>
+                <span>JPA</span>
                 <span>MySQL</span>
-                <span>MariaDB</span>
-                <span>MSSQL</span>
-                <span>SQL</span>
+                <span>AWS Lightsail</span>
+                <span>Nginx</span>
+                <span>HTTPS</span>
+                <span>systemd</span>
               </div>
-            </article>
-
-            <article>
-              <div className="skill-heading"><FaServer /><h3>Infra / Server</h3></div>
-              <div className="skill-tags">
-                <span>Linux</span>
-                <span>JEUS</span>
-                <span>Tomcat</span>
-              </div>
-            </article>
-
-            <article>
-              <div className="skill-heading"><FaTools /><h3>Tools</h3></div>
-              <div className="skill-tags">
-                <span>Git</span>
-                <span>SVN</span>
-                <span>Maven</span>
-                <span>Gradle</span>
-                <span>DBeaver</span>
-                <span>JMeter</span>
-                <span>Jira</span>
-                <span>Confluence</span>
-              </div>
-            </article>
+            </div>
           </div>
         </section>
       </main>
